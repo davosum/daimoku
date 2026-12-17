@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Daimoku y alientos para compartir</title>
 <meta name="theme-color" content="#111111">
-<link rel="manifest" href="manifest.webmanifest?v=6">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=6">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=6">
+<link rel="manifest" href="manifest.webmanifest?v=7">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=7">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=7">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -227,12 +227,13 @@ function dmkHist(){const days=Object.keys(st.d).filter(k=>+st.d[k]>0).sort().rev
 $('#dmkGoal').onclick=dmkGoalBox;
 
 /* ---------- fecha, aliento y mensaje ---------- */
+const PRIMER_MENSAJE='2027-01-12';   // los mensajes extra empiezan este día
 let al=null,alReq=0;
 function renderDia(){const k=ymd(dia),hoy=ymd(new Date()),esHoy=k===hoy;
  const f=WL[dia.getDay()]+' '+dia.getDate()+' de '+ML[dia.getMonth()]+(dia.getFullYear()!==new Date().getFullYear()?' de '+dia.getFullYear():'');
  $('#fecha').textContent=f[0].toUpperCase()+f.slice(1);$('#hoyB').hidden=esHoy;$('#next').disabled=esHoy;
- const m=st.mensajes&&st.mensajes[k];$('#extra').hidden=!m}
-$('#extra').onclick=()=>{const m=st.mensajes&&st.mensajes[ymd(dia)];if(!m)return;dlg('Mensaje extra','<p class="msj"></p>');$('#dlgB .msj').textContent=m};
+ const m=k>=PRIMER_MENSAJE&&st.mensajes&&st.mensajes[k];$('#extra').hidden=!m}
+$('#extra').onclick=()=>{const m=ymd(dia)>=PRIMER_MENSAJE&&st.mensajes&&st.mensajes[ymd(dia)];if(!m)return;dlg('Mensaje extra','<p class="msj"></p>');$('#dlgB .msj').textContent=m};
 function pintarAliento(a){al=a;
  if(a&&a.ok){$('#txt').textContent=a.texto;$('#src').innerHTML=(a.fuente?esc(a.fuente)+' · ':'')+`<a href="${esc(a.url)}" target="_blank" rel="noopener">Página oficial</a>`}
  else{$('#txt').innerHTML='<span class="load">'+(a?'No pude traer el aliento de este día.':'Cargando el aliento…')+'</span>';$('#src').innerHTML=a&&a.url?`<a href="${esc(a.url)}" target="_blank" rel="noopener">Abrirlo en la página oficial</a>`:''}
