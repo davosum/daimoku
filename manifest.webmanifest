@@ -1,6 +1,6 @@
 {
-  "name": "Daimoku",
-  "short_name": "Daimoku",
+  "name": "Daimoku y alientos para compartir",
+  "short_name": "Daimoku y alientos",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
