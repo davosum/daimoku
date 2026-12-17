@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Daimoku</title>
-<meta name="theme-color" content="#1d6b38">
+<meta name="theme-color" content="#111111">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -18,43 +18,42 @@
 :root{--ink:#17203a;--mut:#5b6680;--line:#d0e7d8;--soft:#e8f5ec;--surface:#fff;--green:#2e9e4f;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0}
-body{background:#1d6b38;color:var(--ink);font:16px/1.5 "IBM Plex Sans",system-ui,sans-serif;overflow:hidden;overscroll-behavior:none}
+body{background:#111;color:var(--ink);font:16px/1.5 "IBM Plex Sans",system-ui,sans-serif;overflow:hidden;overscroll-behavior:none}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid #fff;outline-offset:2px}
 [hidden]{display:none!important}
 
 /* ---------- fondo ---------- */
-#bg{position:fixed;inset:0;background:radial-gradient(120% 90% at 50% 0%,#3f9a5e 0%,#1d6b38 55%,#123f22 100%)}
+#bg{position:fixed;inset:0;background:#111}
 .bgl{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
 .bgl.on{opacity:1}
-.bgl .blur{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(28px) saturate(1.15) brightness(.85);transform:scale(1.08)}
-.bgl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%}
-.bgl.fit img{object-fit:contain;object-position:center 28%}
-.scrim{position:fixed;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(8,14,10,.55) 0%,rgba(8,14,10,.12) 22%,rgba(8,14,10,.06) 55%,rgba(8,14,10,.42) 100%);transition:opacity .4s}
+.bgl .blur{display:none}
+.bgl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%;transition:object-fit .3s}
+body.foto .bgl img{object-fit:contain;object-position:center}
+.scrim{display:none}
 
 /* ---------- pantalla ---------- */
-.ui{position:fixed;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:calc(var(--st) + 60px) 0 calc(var(--sb) + 14px);transition:opacity .4s}
-.top{text-align:center;padding:0 16px 12px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45),0 0 18px rgba(0,0,0,.25)}
-.fecha{font-size:22px;font-weight:600;line-height:1.2;letter-spacing:.01em}
-.hoyB{margin-top:6px;border:1px solid rgba(255,255,255,.7);background:rgba(0,0,0,.18);color:#fff;border-radius:99px;padding:3px 14px;font-size:13.5px;font-weight:500;text-shadow:none}
-.mid{position:relative;display:flex;align-items:center;justify-content:center;min-height:0;padding:0 46px}
-.card{position:relative;width:100%;max-width:560px;max-height:100%;display:flex;flex-direction:column;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);border:1px solid rgba(255,255,255,.7);border-radius:20px;box-shadow:0 14px 40px rgba(0,0,0,.22);overflow:hidden;transition:opacity .25s,transform .25s}
+.ui{position:fixed;inset:0;display:grid;grid-template-rows:minmax(0,1fr) auto;padding:calc(var(--st) + 74px) 0 calc(var(--sb) + 18px);transition:opacity .4s}
+.fecha{font:600 20px/1.25 "IBM Plex Sans",sans-serif;color:#111;margin:0 0 12px;text-align:center}
+.hoyB{display:block;margin:-6px auto 12px;border:1px solid #cfd6e0;background:#fff;color:#17203a;border-radius:99px;padding:3px 14px;font-size:13.5px;font-weight:500}
+.mid{position:relative;display:flex;align-items:center;justify-content:center;min-height:0;padding:22px 30px}
+.card{position:relative;width:100%;max-width:560px;max-height:100%;display:flex;flex-direction:column;background:#fff;border-radius:26px;box-shadow:0 0 18px 14px #fff,0 0 46px 26px rgba(255,255,255,.55);transition:opacity .25s,transform .25s}
 .card.go-l{opacity:0;transform:translateX(-18px)}.card.go-r{opacity:0;transform:translateX(18px)}
-.cin{overflow-y:auto;padding:22px 22px 6px;-webkit-overflow-scrolling:touch}
+.cin{overflow-y:auto;padding:16px 24px 6px;-webkit-overflow-scrolling:touch}
 .txt{margin:0;white-space:pre-wrap;font:400 19px/1.62 "IBM Plex Serif",Georgia,serif;color:#1b2333;user-select:text;-webkit-user-select:text}
 .txt .load{font:400 15px "IBM Plex Sans",sans-serif;color:var(--mut)}
-.firma{margin:14px 0 0;font-weight:600;font-size:14.5px;color:#1d6b38}
+.firma{margin:12px 0 0;font:500 19px/1.62 "IBM Plex Serif",Georgia,serif;color:#1b2333}
 .src{margin:2px 0 0;font-size:12.5px;color:var(--mut);line-height:1.4}
 .src a{color:#23803f}
-.acts{display:flex;gap:8px;padding:12px 16px 14px;border-top:1px solid rgba(23,32,58,.08)}
+.acts{display:flex;gap:8px;padding:12px 14px 12px;border-top:1px solid rgba(23,32,58,.08)}
 .acts button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:46px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:15.5px}
 .acts button.pri{background:var(--green);border-color:var(--green);color:#fff}
 .acts svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.arr{position:absolute;top:50%;width:44px;height:84px;margin-top:-42px;border:0;background:none;display:grid;place-items:center;padding:0;color:#fff;filter:drop-shadow(0 1px 3px rgba(0,0,0,.55))}
-.arr svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.arr.l{left:2px}.arr.r{right:2px}
-.arr:disabled{opacity:.25}
+.arr{position:absolute;z-index:3;top:50%;width:46px;height:46px;margin-top:-23px;border:1px solid #dfe4ea;border-radius:50%;background:#fff;display:grid;place-items:center;padding:0;color:#17203a;box-shadow:0 3px 12px rgba(0,0,0,.22)}
+.arr svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.arr.l{left:6px}.arr.r{right:6px}
+.arr:disabled{opacity:.4}
 .bot{padding:12px 16px 0}
 .davo{max-width:560px;margin:0 auto;background:rgba(255,253,246,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:16px;padding:12px 16px 10px;box-shadow:0 10px 28px rgba(0,0,0,.2);border-left:5px solid #d9a400;animation:up .7s cubic-bezier(.2,.8,.2,1)}
 .davo b{display:block;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:#8a6a00}
@@ -63,7 +62,7 @@ button{cursor:pointer}
 @keyframes up{from{opacity:0;transform:translateY(20px)}}
 .eye{position:fixed;left:10px;top:calc(var(--st) + 10px);z-index:60;width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.22);color:#fff;display:grid;place-items:center;padding:0}
 .eye svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-body.foto .ui,body.foto .dmk,body.foto .scrim{opacity:0;pointer-events:none}
+body.foto .ui,body.foto .dmk{opacity:0;pointer-events:none}
 body.foto .eye{background:rgba(0,0,0,.35)}
 
 /* ---------- DMK (como en la App de David, más grande) ---------- */
@@ -110,9 +109,17 @@ body.foto .eye{background:rgba(0,0,0,.35)}
 .btn{flex:1;min-height:50px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:16px}
 .btn.pri{background:var(--green);border-color:var(--green);color:#fff}
 .empty{border:1px dashed var(--line);border-radius:10px;padding:18px;color:var(--mut);text-align:center}
+.box.ed{max-width:560px}
+.edt{width:100%;min-height:42vh;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font:400 17px/1.55 "IBM Plex Sans",sans-serif;resize:vertical;color:var(--ink)}
+.edt:focus,.edf:focus{outline:none;border-color:var(--green)}
+.edb{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.edb .wa{grid-column:1/-1}
+.lnkb{display:block;margin:12px auto 0;border:0;background:none;color:#23803f;font-weight:600;font-size:15px;text-decoration:underline;text-underline-offset:3px}
+.edl{display:block;font-weight:600;margin:4px 0 6px}
+.edf{width:100%;min-height:64px;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font:400 16px/1.45 "IBM Plex Sans",sans-serif;resize:vertical;margin-bottom:12px}
 .toast{position:fixed;left:50%;bottom:calc(var(--sb) + 24px);transform:translate(-50%,10px);z-index:99;background:#17203a;color:#fff;padding:11px 18px;border-radius:12px;font-size:15px;max-width:calc(100% - 28px);text-align:center;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
-@media (min-width:700px){.mid{padding:0 70px}.arr.l{left:14px}.arr.r{right:14px}}
+@media (min-width:700px){.mid{padding:22px 80px}.arr.l{left:20px}.arr.r{right:20px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -133,11 +140,10 @@ body.foto .eye{background:rgba(0,0,0,.35)}
 </div>
 
 <main class="ui" id="ui">
- <header class="top"><div class="fecha" id="fecha"></div><button class="hoyB" id="hoyB" hidden>Volver a hoy</button></header>
  <section class="mid" id="mid">
   <button class="arr l" id="prev" aria-label="Día anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
   <article class="card" id="card" aria-live="polite">
-   <div class="cin"><p class="txt" id="txt"><span class="load">Cargando el aliento…</span></p><p class="firma">— Daisaku Ikeda</p><p class="src" id="src"></p></div>
+   <div class="cin"><div class="fecha" id="fecha"></div><button class="hoyB" id="hoyB" hidden>Volver a hoy</button><p class="txt" id="txt"><span class="load">Cargando el aliento…</span></p><p class="firma">Daisaku Ikeda</p><p class="src" id="src"></p></div>
    <div class="acts"><button class="pri" id="cpy"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copiar</button><button id="share"><svg viewBox="0 0 24 24"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M16 6l-4-4-4 4M12 2v14"/></svg>Compartir</button></div>
   </article>
   <button class="arr r" id="next" aria-label="Día siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -177,13 +183,13 @@ function mock(a,p){const s=LS.get('mock',{meta:60,d:{}});
  if(a==='aliento')return{ok:true,texto:'(Vista previa) Aquí va el aliento del día, tomado de la página oficial en español de la Soka Gakkai. Si el texto es largo, el recuadro se desplaza sin tapar los botones.',fuente:'Fuente del aliento',url:'https://www.sokaglobal.org/es/resources/daily-encouragement/'}}
 
 /* ---------- estado ---------- */
-const st=Object.assign({meta:60,d:{},fondo:null,mensajes:{}},LS.get('estado',{}));
+const st=Object.assign({meta:30,d:{},fondo:null,mensajes:{}},LS.get('estado',{}));
 const pend=LS.get('pend',{});            // minutos que todavía no llegaron al servidor
 let dia=new Date();                      // día que se está viendo
 const keep=()=>LS.set('estado',{meta:st.meta,d:st.d,fondo:st.fondo,mensajes:st.mensajes});
 
 /* ---------- DMK: igual que en la App de David ---------- */
-const DSTART=6,DEND=22;
+const DSTART=8,DEND=20;
 const DCOL=[[1,'#2e9e4f'],[.85,'#73b43a'],[.7,'#b5bd2a'],[.55,'#d9a400'],[.4,'#e8891f'],[.25,'#e0612e'],[-1,'#c4453a']];
 const dKey=()=>ymd(new Date());
 const fmin=v=>String(Math.round(v*10)/10).replace('.',',');
@@ -204,7 +210,7 @@ function dmkSet(){const v=parseFloat(($('#dmkIn').value||'').replace(',','.'));c
 $('#dmkIn').addEventListener('change',dmkSet);$('#dmkIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();dmkSet();e.target.blur()}});
 let flushing=false;
 async function flush(){if(flushing)return;flushing=true;try{for(const k of Object.keys(pend)){await api('guardar',{f:k,m:pend[k]});delete pend[k];LS.set('pend',pend)}}catch(e){toast('Quedó guardado en el teléfono; se sube cuando haya conexión.')}flushing=false}
-function dlg(t,html){$('#dlgT').textContent=t;$('#dlgB').innerHTML=html;$('#dlg').hidden=false}
+function dlg(t,html){$('#dlg .box').classList.remove('ed');$('#dlgT').textContent=t;$('#dlgB').innerHTML=html;$('#dlg').hidden=false}
 $('#dlgX').onclick=()=>$('#dlg').hidden=true;$('#dlg').addEventListener('click',e=>{if(e.target===$('#dlg'))$('#dlg').hidden=true});
 function dmkGoalBox(){const s=dmkState();dlg('Daimoku',`<div class="dmf"><label for="dmM">Meta diaria</label><input id="dmM" type="text" inputmode="decimal" value="${st.meta}"><span>min</span></div><p class="dmn">De ${DSTART}:00 a ${DEND}:00 son ${fmin(s.perH)} min por hora. Hoy llevás ${fmin(s.done)} min; a esta hora lo ideal es ${Math.round(s.exp)}.</p><div class="pair"><button class="btn" id="dmH">Ver historial</button><button class="btn pri" id="dmOk">Guardar</button></div>`);
  const go=async()=>{const v=parseFloat(($('#dmM').value||'').replace(',','.'));if(!(v>0)){toast('Escribí los minutos de la meta.');return}st.meta=Math.round(v);$('#dlg').hidden=true;keep();dmkRender();try{await api('meta',{m:st.meta})}catch(e){toast('No se pudo guardar la meta en el servidor.')}};
@@ -236,11 +242,33 @@ $('#prev').onclick=()=>mover(-1);$('#next').onclick=()=>mover(1);$('#hoyB').oncl
 (()=>{let x0=null,y0=null;const m=$('#mid');m.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
  m.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6)mover(dx<0?1:-1)},{passive:true})})();
 
-/* copiar y compartir */
-function textoParaMandar(){if(!al||!al.ok)return'';const s=getSelection(),sel=String(s||'').trim();const parte=sel&&$('#txt').contains(s.anchorNode)?sel:al.texto;return parte+'\n\n— Daisaku Ikeda'+(al.fuente?'\n'+al.fuente:'')}
+/* ---------- copiar y compartir ---------- */
+const PL0={arriba:'[fecha]',abajo:'Invocamos?'};
+const plantilla=()=>Object.assign({},PL0,LS.get('plantilla',{}));
+const fechaCorta=()=>dia.getDate()+' de '+ML[dia.getMonth()];
+function componer(){if(!al||!al.ok)return'';const s=getSelection(),sel=String(s||'').trim();const texto=sel&&$('#txt').contains(s.anchorNode)?sel:al.texto;const p=plantilla();
+ const f=t=>String(t||'').replace(/\[fecha\]/gi,fechaCorta()).trim();
+ return[f(p.arriba),texto.trim(),'Daisaku Ikeda',f(p.abajo)].filter(Boolean).join('\n')}
 async function copiar(t){try{await navigator.clipboard.writeText(t);return true}catch(e){}const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();a.setSelectionRange(0,t.length);let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();return ok}
-$('#cpy').onclick=async()=>{const t=textoParaMandar();if(!t)return;toast(await copiar(t)?'Copiado: ya lo podés pegar donde quieras':'Mantené apretado el texto y elegí Copiar')};
-$('#share').onclick=async()=>{const t=textoParaMandar();if(!t)return;if(navigator.share){try{await navigator.share({text:t});return}catch(e){if(e&&e.name==='AbortError')return}}window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')};
+$('#cpy').onclick=async()=>{const t=componer();if(!t)return;toast(await copiar(t)?'Copiado: ya lo podés pegar donde quieras':'Mantené apretado el texto y elegí Copiar')};
+function abrirEditor(t){dlg('Compartir',`<textarea class="edt" id="edT" aria-label="Texto para compartir"></textarea>
+ <div class="edb"><button class="btn pri wa" id="edWa">Mandar por WhatsApp</button><button class="btn" id="edSh">Otras apps</button><button class="btn" id="edCp">Copiar</button></div>
+ <button class="lnkb" id="edCfg">Editar lo que va arriba y abajo del aliento</button>`);
+ $('#dlg .box').classList.add('ed');const ta=$('#edT');ta.value=t;
+ $('#edWa').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent(ta.value),'_blank');
+ $('#edSh').onclick=async()=>{if(navigator.share){try{await navigator.share({text:ta.value})}catch(e){}}else{toast(await copiar(ta.value)?'Copiado: pegalo en la app que quieras':'No se pudo copiar')}};
+ $('#edCp').onclick=async()=>toast(await copiar(ta.value)?'Copiado':'No se pudo copiar');
+ $('#edCfg').onclick=abrirPlantilla}
+function abrirPlantilla(){const p=plantilla();dlg('Arriba y abajo del aliento',`<label class="edl" for="plA">Arriba:</label><textarea class="edf" id="plA">${esc(p.arriba)}</textarea>
+ <label class="edl" for="plB">Abajo:</label><textarea class="edf" id="plB">${esc(p.abajo)}</textarea>
+ <p class="dmn">Donde dice [fecha] aparece el día del aliento, por ejemplo «${esc(fechaCorta())}».</p>
+ <div class="pair"><button class="btn" id="plX">Cancelar</button><button class="btn pri" id="plOk">Guardar</button></div>`);
+ $('#dlg .box').classList.add('ed');
+ $('#plX').onclick=()=>abrirEditor(componer());
+ $('#plOk').onclick=()=>{LS.set('plantilla',{arriba:$('#plA').value,abajo:$('#plB').value});toast('Guardado');abrirEditor(componer())}}
+$('#share').onclick=()=>{const t=componer();if(t)abrirEditor(t)};
+const dlgCerrar=()=>{$('#dlg').hidden=true;$('#dlg .box').classList.remove('ed')};
+$('#dlgX').onclick=dlgCerrar;
 
 /* ---------- fondo ---------- */
 let capa='A';
@@ -249,9 +277,7 @@ let cargandoFondo=null;
 function ponerFondo(id){if(!id||id===cargandoFondo)return;const cur=$('#bg'+capa);if(cur.dataset.id===id&&cur.classList.contains('on'))return;cargandoFondo=id;
  const img=new Image();let alt=false;img.referrerPolicy='no-referrer';
  img.onload=()=>{if(cargandoFondo!==id)return;cargandoFondo=null;const viejo=$('#bg'+capa),sig=capa==='A'?'B':'A',L=$('#bg'+sig);capa=sig;
-  const ar=img.naturalWidth/img.naturalHeight,vr=innerWidth/innerHeight;
-  const chica=img.naturalWidth*img.naturalHeight<(innerWidth*innerHeight*(devicePixelRatio||1)**2)*.35;
-  L.classList.toggle('fit',ar>vr*1.45||chica);L.querySelector('img').src=img.src;L.querySelector('.blur').style.backgroundImage='url("'+img.src+'")';L.dataset.id=id;
+  L.querySelector('img').src=img.src;L.dataset.id=id;
   requestAnimationFrame(()=>{L.classList.add('on');viejo.classList.remove('on')})};
  img.onerror=()=>{if(!alt){alt=true;img.src=urlFoto(id,true)}else if(cargandoFondo===id)cargandoFondo=null};img.src=urlFoto(id,false)}
 $('#eye').onclick=()=>document.body.classList.toggle('foto');
@@ -259,7 +285,7 @@ document.addEventListener('click',e=>{if(document.body.classList.contains('foto'
 
 /* ---------- inicio ---------- */
 async function sincronizar(){try{const s=await api('estado',{hoy:ymd(new Date())});
-  st.meta=s.meta||st.meta;st.d=Object.assign({},s.d||{},Object.fromEntries(Object.entries(pend).filter(([,v])=>v>0)));Object.keys(pend).forEach(k=>{if(!pend[k])delete st.d[k]});
+  st.meta=s.meta||st.meta;if(st.meta===60&&!LS.get('meta30',false)){st.meta=30;LS.set('meta30',true);api('meta',{m:30}).catch(()=>{})}st.d=Object.assign({},s.d||{},Object.fromEntries(Object.entries(pend).filter(([,v])=>v>0)));Object.keys(pend).forEach(k=>{if(!pend[k])delete st.d[k]});
   st.fondo=s.fondo||st.fondo;st.mensajes=s.mensajes||{};keep();dmkRender();renderDia();if(st.fondo)ponerFondo(st.fondo.id);flush()}
  catch(e){if(!MOCK)toast('Sin conexión: se muestra lo último guardado.')}}
 dmkRender();if(st.fondo)ponerFondo(st.fondo.id);cargarDia(0);sincronizar();
