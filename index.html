@@ -150,7 +150,7 @@ body.foto .eye{background:rgba(0,0,0,.35)}
   </article>
   <button class="arr r" id="next" aria-label="Día siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
  </section>
- <footer class="bot"><button class="extra" id="extra" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg>Mensaje extra</button></footer>
+ <footer class="bot"><button class="extra" id="extra" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg><span id="extraT">Mensaje extra</span></button></footer>
 </main>
 
 <div class="dlg" id="dlg" hidden><div class="box" role="dialog" aria-labelledby="dlgT"><div class="boxh"><h2 id="dlgT"></h2><button id="dlgX">Cerrar ✕</button></div><div class="boxb" id="dlgB"></div></div></div>
@@ -185,10 +185,10 @@ function mock(a,p){const s=LS.get('mock',{meta:60,d:{}});
  if(a==='aliento')return{ok:true,texto:'(Vista previa) Aquí va el aliento del día, tomado de la página oficial en español de la Soka Gakkai. Si el texto es largo, el recuadro se desplaza sin tapar los botones.',fuente:'Fuente del aliento',url:'https://www.sokaglobal.org/es/resources/daily-encouragement/'}}
 
 /* ---------- estado ---------- */
-const st=Object.assign({meta:30,d:{},fondo:null,mensajes:{}},LS.get('estado',{}));
+const st=Object.assign({meta:30,d:{},fondo:null,mensajes:{},cumple:{}},LS.get('estado',{}));
 const pend=LS.get('pend',{});            // minutos que todavía no llegaron al servidor
 let dia=new Date();                      // día que se está viendo
-const keep=()=>LS.set('estado',{meta:st.meta,d:st.d,fondo:st.fondo,mensajes:st.mensajes});
+const keep=()=>LS.set('estado',{meta:st.meta,d:st.d,fondo:st.fondo,mensajes:st.mensajes,cumple:st.cumple});
 
 /* ---------- DMK: igual que en la App de David ---------- */
 const DSTART=8,DEND=20;
@@ -232,8 +232,9 @@ let al=null,alReq=0;
 function renderDia(){const k=ymd(dia),hoy=ymd(new Date()),esHoy=k===hoy;
  const f=WL[dia.getDay()]+' '+dia.getDate()+' de '+ML[dia.getMonth()]+(dia.getFullYear()!==new Date().getFullYear()?' de '+dia.getFullYear():'');
  $('#fecha').textContent=f[0].toUpperCase()+f.slice(1);$('#hoyB').hidden=esHoy;$('#next').disabled=esHoy;
- const m=k>=PRIMER_MENSAJE&&st.mensajes&&st.mensajes[k];$('#extra').hidden=!m}
-$('#extra').onclick=()=>{const m=ymd(dia)>=PRIMER_MENSAJE&&st.mensajes&&st.mensajes[ymd(dia)];if(!m)return;dlg('Mensaje extra','<p class="msj"></p>');$('#dlgB .msj').textContent=m};
+ const m=msjDelDia(k);$('#extra').hidden=!m;if(m)$('#extraT').textContent=m.titulo}
+function msjDelDia(k){const c=st.cumple&&st.cumple[k];if(c)return{titulo:'Mensaje especial de cumpleaños',texto:c};const m=k>=PRIMER_MENSAJE&&st.mensajes&&st.mensajes[k];return m?{titulo:'Mensaje extra',texto:m}:null}
+$('#extra').onclick=()=>{const m=msjDelDia(ymd(dia));if(!m)return;dlg(m.titulo,'<p class="msj"></p>');$('#dlgB .msj').textContent=m.texto};
 function pintarAliento(a){al=a;
  if(a&&a.ok){$('#txt').textContent=a.texto;$('#src').innerHTML=(a.fuente?esc(a.fuente)+' · ':'')+`<a href="${esc(a.url)}" target="_blank" rel="noopener">Página oficial</a>`}
  else{$('#txt').innerHTML='<span class="load">'+(a?'No pude traer el aliento de este día.':'Cargando el aliento…')+'</span>';$('#src').innerHTML=a&&a.url?`<a href="${esc(a.url)}" target="_blank" rel="noopener">Abrirlo en la página oficial</a>`:''}
@@ -295,7 +296,7 @@ document.addEventListener('click',e=>{if(!B.contains('foto')||e.target.closest('
 /* ---------- inicio ---------- */
 async function sincronizar(){try{const s=await api('estado',{hoy:ymd(new Date())});
   st.meta=s.meta||st.meta;if(st.meta===60&&!LS.get('meta30',false)){st.meta=30;LS.set('meta30',true);api('meta',{m:30}).catch(()=>{})}st.d=Object.assign({},s.d||{},Object.fromEntries(Object.entries(pend).filter(([,v])=>v>0)));Object.keys(pend).forEach(k=>{if(!pend[k])delete st.d[k]});
-  st.fondo=s.fondo||st.fondo;st.mensajes=s.mensajes||{};keep();dmkRender();renderDia();if(st.fondo)ponerFondo(st.fondo.id);flush()}
+  st.fondo=s.fondo||st.fondo;st.mensajes=s.mensajes||{};st.cumple=s.cumple||{};keep();dmkRender();renderDia();if(st.fondo)ponerFondo(st.fondo.id);flush()}
  catch(e){if(!MOCK)toast('Sin conexión: se muestra lo último guardado.')}}
 dmkRender();if(st.fondo)ponerFondo(st.fondo.id);cargarDia(0);sincronizar();
 let ultimo=ymd(new Date());
